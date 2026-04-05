@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 400;
+  height: 100vh;
+  color: #333;
+  background-image: linear-gradient(to top left, #000000 50%, #b81616 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+header h1{
+  left:45%;
+  color: white;
+  position: absolute;
+  top:10px;
+}
+/* LAYOUT */
+main {
+  position: relative;
+  width: 100rem;
+  height: 60rem;
+  background-color: rgba(7, 7, 7, 0.35);
+  backdrop-filter: blur(200px);
+  filter: blur();
+  box-shadow: 0 3rem 5rem rgba(0, 0, 0, 0.25);
+  border-radius: 9px;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  box-shadow: 5px 5px 10px rgba(245, 245, 245, 0.578),-5px -5px 10px rgba(245, 245, 245, 0.511);
+
+}
+/* player1 player 3*/
+.player--0,.player--3 {
+  height: 30rem;
+  flex: 50%;
+  padding: 3rem 15rem 3rem 6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.75s;
+}
+/* player2 player 4*/
+.player--1,.player--2 {
+  height: 30rem;
+  border-left: 5px solid;
+  flex: 50%;
+  padding: 3rem 6rem 3rem 14rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.75s;
+}
+.player--0,.player--1{
+  border-bottom: 5px solid;
+}
+
+/* ELEMENTS */
+.name {
+  position: relative;
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  word-spacing: 2px;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  width:15rem;
+  color: whitesmoke;
+}
+
+.score {
+  font-size: 6rem;
+  font-weight: 300;
+  color: #c7365f;
+  margin-bottom: auto;
+}
+
+.player--active {
+  background-color:rgba(169, 88, 88, 0.786);
+}
+.player--active .name {
+  font-weight: 700;
+}
+.player--active .score {
+  font-weight: 400;
+}
+
+.player--active .current {
+  opacity: 1;
+}
+
+.current {
+  background-color: #c7365f;
+  opacity: 0.8;
+  border-radius: 9px;
+  width:20rem;
+  color: #fff;
+  padding: 1rem;
+  text-align: center;
+  transition: all 0.75s;
+
+}
+
+.current-label {
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-size: 1.7rem;
+  color: #ddd;
+}
+
+.current-score {
+  font-size: 3.5rem;
+}
+
+/* ABSOLUTE POSITIONED ELEMENTS */
+.btn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #444;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-weight: 400;
+  transition: all 0.2s;
+
+  background-color: white;
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+
+  padding: 0.7rem 2.5rem;
+  border-radius: 50rem;
+  box-shadow: 0 1.75rem 3.5rem rgba(0, 0, 0, 0.1);
+}
+
+.btn::first-letter {
+  font-size: 2.4rem;
+  display: inline-block;
+  margin-right: 0.7rem;
+}
+
+.btn--new {
+  top: 2rem;
+}
+.btn--roll {
+  top: 39.3rem;
+}
+.btn--hold {
+  top: 52rem;
+}
+
+.btn:active {
+  transform: translate(-50%, 3px);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+}
+
+.btn:focus {
+  outline: none;
+}
+
+.dice {
+  position: absolute;
+  left: 50%;
+  top: 25rem;
+  transform: translateX(-50%);
+  height: 10rem;
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.2);
+}
+
+.player--winner {
+  background-color: #ffffffbb;
+  background: linear-gradient(90deg,rgb(170, 23, 23),rgb(29, 114, 29));
+  animation: move-play 3s ease-in-out alternate infinite;
+  background-size: 150% 200%;
+}
+
+.player--winner .name {
+  font-weight: 1500;
+   width:21rem;
+  color: #279532;
+}
+
+.hidden{
+  opacity: 0;
+  transition: all 0.4s ease-in-out;
+}
+.win{
+  background-color: green;
+}
+.loose{
+  background-color: #2f2f2f;
+}
+@keyframes move-play {
+  0%{
+    background-position: 0% 10%;
+  }
+  50%{
+    background-position: 30% 50%;
+  }
+  100%{
+    background-position: 100% 100%;
+  }
+}
